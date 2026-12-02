@@ -5,127 +5,80 @@
 
 const PORTFOLIO_PROJECTS = [
   {
-    id: "waffle-paradise",
-    title: "The Waffle Paradise",
-    client: "The Waffle Paradise Cafe",
+    id: "adv-akhand-pratap-singh",
+    title: "Adv. Akhand Pratap Singh",
+    client: "Adv. Akhand Pratap Singh",
     category: "websites",
-    categoryLabel: "Websites & Branding",
-    subtitle: "Premium Cafe Experience, Online Ordering & Daily Specials",
-    description: "Designed a boutique cafe brand experience and online pre-ordering web application featuring 100% vegetarian Belgian & stuffed waffles with dynamic 'Waffle of the Day' daily offers at ₹99.",
-    fullDescription: "The Waffle Paradise is a premier dessert cafe in Aligarh, UP. We built a high-converting web presence with interactive 4-step WhatsApp pre-ordering, daily rotating menu highlights, live total calculation, and custom social media creative posters that drove a 340% surge in pickup orders.",
-    image: "assets/images/waffle_paradise_mockup.jpg",
-    tags: ["UI/UX Design", "Web Development", "Social Media Creatives", "Online Ordering"],
+    categoryLabel: "Legal Portal & Web App",
+    domain: "akhandpratapsingh.com",
+    subtitle: "Official Legal Chamber Portal, Consultation Booking & Knowledge Base",
+    description: "Built a dignified, Next.js-powered legal portal for Adv. Akhand Pratap Singh (BSc, LLB + LLM) in Aligarh, featuring 6 practice disciplines, BCI-compliant notices, and consultation booking.",
+    fullDescription: "Designed and developed the official digital chamber portal for Adv. Akhand Pratap Singh, Legal Advisor & Consultant at District & Session Court, Aligarh (Chamber ABA 194). Engineered with Next.js, the platform presents Civil, Criminal, Family, Property, Matrimonial, and Consumer Law disciplines alongside consultation request tracking, legal insights, chamber hours, and Bar Council of India compliant disclosures.",
+    image: "assets/images/akhand_pratap_singh.jpg?v=2",
+    imagePosition: "top center",
+    socialProfile: {
+      platform: "instagram",
+      handle: "akhandjadon12",
+      displayName: "ADV. AKHAND PRATAP SINGH",
+      avatar: "assets/images/akhand_insta_avatar.jpg?v=2",
+      profileUrl: "https://www.instagram.com/akhandjadon12/",
+      stats: [
+        { value: "277", label: "posts" },
+        { value: "10.9K", label: "followers" },
+        { value: "45", label: "following" }
+      ]
+    },
+    tags: ["Next.js", "Legal Portal", "Responsive UI", "Consultation System"],
     metrics: [
-      { label: "Order Volume", value: "+340%" },
-      { label: "Daily Conversion", value: "28.4%" },
-      { label: "Avg Prep Time Saved", value: "15 min" }
+      { label: "Practice Disciplines", value: "6 Areas" },
+      { label: "Credentials", value: "LLB + LLM" },
+      { label: "Compliance", value: "BCI Ready" }
     ],
     deliverables: [
-      "Responsive Cafe Ordering Web App",
-      "Waffle of the Day Weekly Poster Campaign",
-      "100% Veg Branding & Visual Identity",
-      "Automated WhatsApp Order Payload Generator"
+      "Next.js Official Legal Chamber Portal",
+      "Consultation Request & Booking Tracker",
+      "6 Practice Discipline Directories",
+      "Chamber Coordinates & BCI Disclaimer System"
     ],
-    liveUrl: "#waffle-paradise-demo",
-    isSampleCodeAvailable: true
+    liveUrl: "https://www.akhandpratapsingh.com"
   },
   {
-    id: "ace-factor-fitness",
-    title: "Ace Factor Fitness",
-    client: "Ace Factor Fitness Gym",
+    id: "om-banke-bihari-traders",
+    title: "Om Banke Bihari Traders",
+    client: "Om Banke Bihari Traders",
     category: "websites",
-    categoryLabel: "Websites & Branding",
-    subtitle: "Aligarh's Biggest Gym Showcase & Member Portal",
-    description: "Built an ultra-premium dark obsidian & gold aesthetic website showcasing Achal Taal's premier full-scale fitness floor with 7 distinct training programs.",
-    fullDescription: "Ace Factor Fitness is Aligarh's most prestigious fitness facility at Khalsa Complex. We designed an imposing, luxury dark-mode web experience featuring interactive program cards (Crossfit, Zumba, Cycling, Yoga, Strength Training), floor status indicators, verified 5.0-star review console, and instant click-to-call integration.",
-    image: "assets/images/ace_factor_mockup.jpg",
-    tags: ["High-End Web Design", "Gym Branding", "Mobile Responsive", "Lead Generation"],
+    categoryLabel: "Clean-Tech & Lead Gen",
+    domain: "ombankebiharitraders.vercel.app",
+    subtitle: "Rooftop Solar Solutions Portal & PM Surya Ghar Subsidy Hub",
+    description: "Created a high-converting solar energy portal for Om Banke Bihari Traders in Jalesar, UP, showcasing residential, commercial & industrial rooftop systems with PM Surya Ghar subsidy guidance.",
+    fullDescription: "Built the digital storefront and lead generation platform for Om Banke Bihari Traders, serving Jalesar, Etah, and the Braj region. The website highlights BIS & MNRE approved Tier-1 rooftop solar installations, 25-year performance warranties, PM Surya Ghar Muft Bijli Yojana subsidy benefits (up to ₹78,000), interactive savings breakdowns, FAQs, and instant WhatsApp quote requests.",
+    image: "assets/images/om_banke_bihari_traders.jpg?v=2",
+    imagePosition: "top center",
+    socialProfile: {
+      platform: "brand",
+      handle: "Om Banke Bihari Traders",
+      displayName: "SOLAR ENERGY & ROOFTOP SOLUTIONS • JALESAR",
+      avatar: "assets/images/om_banke_bihari_logo.png",
+      avatarContain: true,
+      stats: [
+        { value: "90%", label: "bill savings" },
+        { value: "₹78K", label: "max subsidy" },
+        { value: "25 Yrs", label: "warranty" }
+      ]
+    },
+    tags: ["Web Development", "Solar EPC", "Lead Generation", "WhatsApp Integration"],
     metrics: [
-      { label: "Inbound Enquiries", value: "+210%" },
-      { label: "Google Review Rating", value: "5.0 ★" },
-      { label: "Page Load Speed", value: "0.6s" }
+      { label: "Bill Reduction", value: "Up to 90%" },
+      { label: "PM Surya Ghar Subsidy", value: "Up to ₹78K" },
+      { label: "System Warranty", value: "25 Years" }
     ],
     deliverables: [
-      "Full-Screen Hero with Video Motion",
-      "7 Discipline Program Cards",
-      "Live Floor Status & Google Map Routing",
-      "High Conversion Call-To-Action Suite"
+      "Residential, Commercial & Industrial Solar Showcase",
+      "PM Surya Ghar Subsidy & Savings Breakdown",
+      "Interactive FAQs & Solar Buyer Guide",
+      "Direct WhatsApp & Free Quote Lead Funnel"
     ],
-    liveUrl: "#ace-factor-demo",
-    isSampleCodeAvailable: true
-  },
-  {
-    id: "fitless-2-fitness",
-    title: "Fitless 2 Fitness",
-    client: "Fitless 2 Fitness Gym",
-    category: "websites",
-    categoryLabel: "Web App & Tool",
-    subtitle: "Smart BMI/BMR Health Calculator & Custom Diet Planner",
-    description: "Engineered a modern web application for DayalBagh, Agra's top-rated fitness center with a real-time BMI/BMR/TDEE health calculator and personalized macro meal planner.",
-    fullDescription: "Created a comprehensive web application for Fitless 2 Fitness with instant Mifflin-St Jeor calculation, interactive macro split targets (Protein, Carbs, Fats), Zumba/Yoga class schedules, trainer rosters, and direct WhatsApp trial booking.",
-    image: "assets/images/fitless2fitness_mockup.jpg",
-    tags: ["Web App", "BMI Calculator", "Health Tech", "Diet Planning"],
-    metrics: [
-      { label: "Trial Bookings", value: "+180%" },
-      { label: "Member Engagement", value: "4.8m avg" },
-      { label: "Google Reviews", value: "4.9 ★ (148+)" }
-    ],
-    deliverables: [
-      "Dynamic Health Metric Calculator",
-      "Custom Macro & Calorie Target Engine",
-      "Trainer Portfolio & Review Wall",
-      "Integrated Free Trial Booking Form"
-    ],
-    liveUrl: "#fitless2fitness-demo",
-    isSampleCodeAvailable: true
-  },
-  {
-    id: "cinematic-brand-commercial",
-    title: "Cinematic Brand Commercials",
-    client: "Lifestyle & Fitness Brands",
-    category: "ads-commercials",
-    categoryLabel: "Ads & Video",
-    subtitle: "High-Energy 4K Commercial Edits & Product Showcases",
-    description: "Produced cinematic brand films with dynamic speed ramps, sound design, sound effects (SFX), and color grading to build premium brand equity.",
-    fullDescription: "Delivered complete commercial editing workflows including multi-cam synchronization, custom motion typography, beat-matched transitions, audio mastering, and export optimization across 16:9 widescreen and 9:16 vertical formats.",
-    image: "assets/images/ace_factor_mockup.jpg",
-    tags: ["Commercial Video", "Color Grading", "Sound Design", "Motion Graphics"],
-    metrics: [
-      { label: "Retention Rate", value: "84%" },
-      { label: "Total Views", value: "650K+" },
-      { label: "Client Rating", value: "5.0 ★" }
-    ],
-    deliverables: [
-      "Full 4K Cinematic Commercial Master",
-      "Dynamic Sound Design & SFX Track",
-      "Social Teasers & Story Cutdowns",
-      "Custom Graphic Lower Thirds"
-    ],
-    liveUrl: "#video-commercial-demo"
-  },
-  {
-    id: "ugc-ad-campaign",
-    title: "High-Converting UGC Video Ads",
-    client: "E-Commerce & DTC Brands",
-    category: "ads-commercials",
-    categoryLabel: "Ads & Video",
-    subtitle: "Viral Hook Short-Form Video Creatives with 1.2M+ Organic Views",
-    description: "Scripted, shot, and edited high-converting UGC-style video advertisements for Meta, Instagram Reels, and YouTube Shorts with dynamic sound design and bold captions.",
-    fullDescription: "Produced a suite of 20+ viral short-form creatives focusing on thumb-stopping 3-second hooks, dynamic kinetic typography, color-graded footage, and proven direct-response CTA frameworks.",
-    image: "assets/images/waffle_paradise_mockup.jpg",
-    tags: ["Video Editing", "UGC Reels", "Commercial Ads", "Direct Response"],
-    metrics: [
-      { label: "Total Impressions", value: "1.8M+" },
-      { label: "ROAS (Return on Ad Spend)", value: "4.2x" },
-      { label: "Click-Through Rate", value: "3.8%" }
-    ],
-    deliverables: [
-      "9:16 Vertical Video Commercials",
-      "High CTR YouTube Thumbnail Packages",
-      "Sound Design & Motion Graphic Overlays",
-      "A/B Tested Hook Variations"
-    ],
-    liveUrl: "#ugc-ad-demo"
+    liveUrl: "https://ombankebiharitraders.vercel.app/"
   }
 ];
 
@@ -138,13 +91,10 @@ const SKILLS_DATA = {
     { name: "Responsive UI/UX Design", icon: "fa-solid fa-mobile-screen", category: "web" },
     { name: "Performance Optimization", icon: "fa-solid fa-gauge-high", category: "web" },
     { name: "Video Editing (Premiere / CapCut)", icon: "fa-solid fa-film", category: "creative" },
-    { name: "High-CTR Thumbnail Design", icon: "fa-solid fa-image", category: "creative" },
-    { name: "Social Media Post Design", icon: "fa-solid fa-palette", category: "creative" },
-    { name: "Viral UGC Ad Creatives", icon: "fa-solid fa-video", category: "creative" },
-    { name: "Commercials & Storyboarding", icon: "fa-solid fa-clapperboard", category: "creative" },
     { name: "Sound Design & Motion FX", icon: "fa-solid fa-wand-magic-sparkles", category: "creative" },
     { name: "Social Media Management", icon: "fa-solid fa-share-nodes", category: "marketing" },
-    { name: "Content Strategy & Funnels", icon: "fa-solid fa-bullseye", category: "marketing" },
+    { name: "Meta Ads (FB & IG)", icon: "fa-brands fa-meta", category: "marketing" },
+    { name: "Pixel & Conversion Funnels", icon: "fa-solid fa-bullseye", category: "marketing" },
     { name: "Brand Presence & Growth", icon: "fa-solid fa-arrow-trend-up", category: "marketing" }
   ]
 };

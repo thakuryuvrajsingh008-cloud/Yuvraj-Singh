@@ -58,6 +58,7 @@ class ParticleEngine {
   }
 
   connect() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const maxDistance = 120;
     for (let a = 0; a < this.particles.length; a++) {
       for (let b = a + 1; b < this.particles.length; b++) {
@@ -66,8 +67,10 @@ class ParticleEngine {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < maxDistance) {
-          const opacity = (1 - distance / maxDistance) * 0.18;
-          this.ctx.strokeStyle = `rgba(129, 140, 248, ${opacity})`;
+          const opacity = (1 - distance / maxDistance) * (isLight ? 0.24 : 0.18);
+          this.ctx.strokeStyle = isLight
+            ? `rgba(79, 70, 229, ${opacity})`
+            : `rgba(129, 140, 248, ${opacity})`;
           this.ctx.lineWidth = 0.8;
           this.ctx.beginPath();
           this.ctx.moveTo(this.particles[a].x, this.particles[a].y);

@@ -13,10 +13,10 @@ class PortfolioChatbotDemo {
     if (!this.messagesContainer || !this.inputField) return;
 
     this.knowledgeBase = {
-      services: "Yuvraj offers: 🚀 Modern Web & Web App Development, 🎬 Viral Video Editing & UGC Reels, 🎨 High-CTR Thumbnail & Post Design, 📱 Social Media Management, and 💼 High-Impact Commercials & Ads.",
-      pricing: "Pricing depends on project scope and deliverables. Web development and video production packages are tailored to your business goals. You can get an instant custom quote using the contact form below or on WhatsApp (+91 9761203713)!",
-      calling: "Yuvraj builds high-converting landing pages, creative video commercials, and digital branding assets designed to convert visitors into paying clients.",
-      websites: "Yuvraj builds ultra-fast, modern, responsive websites and web applications tailored for conversion. Check out featured work above including The Waffle Paradise Cafe, Ace Factor Fitness, and Fitless 2 Fitness!",
+      services: "Yuvraj offers: 🚀 Modern Web & Web App Development, 🎬 Viral Video Editing, 📱 Social Media Management, and 🎯 Meta Ads & Paid Growth Funnels.",
+      pricing: "Pricing depends on project scope and deliverables. Web development, video editing, and Meta Ads packages are tailored to your business goals. You can get an instant custom quote using the contact form below or on WhatsApp (+91 9761203713)!",
+      calling: "Yuvraj builds high-converting landing pages, Meta Ads funnels, and digital branding systems designed to convert visitors into paying clients.",
+      websites: "Yuvraj builds ultra-fast, modern, responsive websites and web applications tailored for conversion. Check out featured work above including Adv. Akhand Pratap Singh (akhandpratapsingh.com) and Om Banke Bihari Traders (ombankebiharitraders.vercel.app)!",
       contact: "You can reach Yuvraj directly via WhatsApp/Phone at +91 9761203713, email at thakuryuvrajsingh008@gmail.com, or through LinkedIn. Based in Aligarh, UP, serving global clients!",
       default: "That sounds like a great project! Yuvraj specializes in combining web development, creative design, and viral video editing to help brands scale fast. Would you like to schedule a quick discovery chat or discuss project requirements?"
     };

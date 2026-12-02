@@ -4,16 +4,54 @@
 ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initNavbar();
   initTypewriter();
   initScrollReveals();
   initStatsCounter();
+  initKineticServiceCards();
   initPortfolioGrid();
   initSkillsMatrix();
   initProjectModal();
   initContactForm();
   initCursorGlow();
 });
+
+/* ============================================================
+   0. LIGHT / DARK THEME TOGGLE
+============================================================ */
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggleBtn');
+  const icon = document.getElementById('themeToggleIcon');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio_theme', theme);
+    } catch (e) {}
+
+    const isLight = theme === 'light';
+    if (icon) {
+      icon.className = isLight ? 'fa-regular fa-moon' : 'fa-regular fa-sun';
+    }
+    if (btn) {
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      btn.setAttribute('aria-pressed', String(isLight));
+    }
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+  }
+
+  const initial = root.getAttribute('data-theme') || 'dark';
+  applyTheme(initial);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+  }
+}
 
 /* ============================================================
    1. NAVBAR & MOBILE DRAWER
@@ -85,8 +123,7 @@ function initTypewriter() {
     "FULL-STACK WEB DEVELOPER",
     "CREATIVE UI/UX DESIGNER",
     "VIDEO EDITOR & CREATOR",
-    "DIGITAL BRAND STRATEGIST",
-    "HIGH-CONVERTING DESIGNER"
+    "DIGITAL BRAND STRATEGIST"
   ];
 
   let phraseIndex = 0;
@@ -181,6 +218,42 @@ function initStatsCounter() {
 }
 
 /* ============================================================
+   4.5. KINETIC SERVICE CARDS (SPOTLIGHT INTERACTION)
+============================================================ */
+function initKineticServiceCards() {
+  const grid = document.querySelector('.services-kinetic-grid');
+  const cards = document.querySelectorAll('.service-kinetic-card');
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  if (!grid || typeof IntersectionObserver === 'undefined') {
+    cards.forEach((c) => c.classList.add('in'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        cards.forEach((c) => c.classList.add('in'));
+      } else {
+        cards.forEach((c) => c.classList.remove('in'));
+      }
+    });
+  }, {
+    threshold: 0.08
+  });
+
+  observer.observe(grid);
+}
+
+/* ============================================================
    5. PORTFOLIO GRID & CATEGORY FILTERING
 ============================================================ */
 function initPortfolioGrid() {
@@ -193,32 +266,80 @@ function initPortfolioGrid() {
       ? PORTFOLIO_PROJECTS 
       : PORTFOLIO_PROJECTS.filter((p) => p.category === filter);
 
-    grid.innerHTML = filtered.map((project, idx) => `
-      <article class="project-card reveal delay-${(idx % 3) + 1}" data-id="${project.id}">
-        <div class="project-media-wrap">
-          <img src="${project.image}" alt="${project.title} - ${project.subtitle}" class="project-img" loading="lazy">
-          <div class="project-overlay">
-            <span style="font-size: 0.85rem; font-weight: 600; color: #fff;">
-              <i class="fa-solid fa-arrow-up-right-from-square" style="margin-right: 6px; color: var(--accent-cyan);"></i> Explore Case Study
-            </span>
-          </div>
-          <span class="project-category-badge">${project.categoryLabel}</span>
-        </div>
-        <div class="project-body">
-          <span class="project-number">PROJECT 0${idx + 1} &bull; ${project.client}</span>
-          <h3 class="project-title">${project.title}</h3>
-          <p class="project-desc">${project.description}</p>
-          <div class="project-footer">
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              ${project.tags.slice(0, 2).map((t) => `<span class="feature-tag">${t}</span>`).join('')}
+    grid.innerHTML = filtered.map((project, idx) => {
+      const profile = project.socialProfile;
+      const profileHtml = profile ? `
+        <div class="project-social-header">
+          <div class="project-social-topbar">
+            <div class="project-social-handle">
+              <i class="fa-solid ${profile.platform === 'instagram' ? 'fa-chevron-left' : 'fa-globe'}"></i>
+              <span>${profile.handle}</span>
             </div>
-            <button type="button" class="btn-view-project" data-project-id="${project.id}">
-              Details <i class="fa-solid fa-arrow-right"></i>
-            </button>
+            <div class="project-social-actions">
+              ${profile.platform === 'instagram'
+                ? '<i class="fa-regular fa-bell"></i><i class="fa-solid fa-ellipsis-vertical"></i>'
+                : '<i class="fa-solid fa-ellipsis"></i>'}
+            </div>
+          </div>
+          <div class="project-social-profile-row">
+            ${profile.avatar
+              ? `<div class="project-social-avatar-ring ${profile.avatarContain ? 'avatar-contain-wrap' : ''}"><img src="${profile.avatar}" alt="${profile.displayName}" class="project-social-avatar ${profile.avatarContain ? 'avatar-contain' : ''}"></div>`
+              : `<div class="project-social-avatar-ring project-social-avatar-icon"><i class="${profile.icon || 'fa-solid fa-bolt'}"></i></div>`}
+            <div class="project-social-meta">
+              <div class="project-social-name">${profile.displayName}</div>
+              <div class="project-social-stats">
+                ${profile.stats.map((s) => `
+                  <div class="project-social-stat">
+                    <strong>${s.value}</strong>
+                    <span>${s.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
-      </article>
-    `).join('');
+      ` : '';
+
+      return `
+        <article class="project-card showcase-card reveal delay-${(idx % 3) + 1}" data-id="${project.id}">
+          ${profileHtml}
+          <div class="showcase-accent-divider"></div>
+          <div class="showcase-card-body">
+            <div class="showcase-card-head">
+              <h3 class="showcase-project-title">${project.title}</h3>
+              <span class="showcase-live-pill">
+                <span class="showcase-live-dot"></span> LIVE
+              </span>
+            </div>
+
+            <div class="browser-mockup-frame">
+              <div class="browser-mockup-bar">
+                <div class="browser-dots" aria-hidden="true">
+                  <span class="browser-dot dot-red"></span>
+                  <span class="browser-dot dot-yellow"></span>
+                  <span class="browser-dot dot-green"></span>
+                </div>
+                <div class="browser-url-pill">${project.domain || project.liveUrl}</div>
+              </div>
+              <div class="project-media-wrap">
+                <img src="${project.image}" alt="${project.title} - ${project.subtitle}" class="project-img" loading="lazy" style="${project.imagePosition ? `object-position: ${project.imagePosition};` : ''}">
+                <div class="project-overlay">
+                  <span style="font-size: 0.85rem; font-weight: 600; color: #fff;">
+                    <i class="fa-solid fa-expand" style="margin-right: 6px; color: var(--accent-cyan);"></i> View Case Study
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-card-footer">
+            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="showcase-visit-btn" onclick="event.stopPropagation();">
+              VISIT WEBSITE <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }).join('');
 
     initScrollReveals();
   }
@@ -292,8 +413,8 @@ function initProjectModal() {
   function renderModalContent(p) {
     bodyEl.innerHTML = `
       <div style="display: grid; grid-template-columns: 1fr; gap: 28px;">
-        <div style="border-radius: var(--radius-lg); overflow: hidden; max-height: 420px; border: 1px solid var(--border-glass);">
-          <img src="${p.image}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover;">
+        <div style="border-radius: var(--radius-lg); overflow: hidden; width: 100%; aspect-ratio: 1376 / 768; border: 1px solid var(--border-glass); background: #0d111a;">
+          <img src="${p.image}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover; ${p.imagePosition ? `object-position: ${p.imagePosition};` : 'object-position: top center;'}">
         </div>
 
         <div>
@@ -302,7 +423,7 @@ function initProjectModal() {
             <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">&bull; Client: ${p.client}</span>
           </div>
 
-          <h2 style="font-size: 2.2rem; margin-bottom: 12px; color: #fff;">${p.title}</h2>
+          <h2 style="font-size: 2.2rem; margin-bottom: 12px; color: var(--text-pure);">${p.title}</h2>
           <p style="font-size: 1.1rem; color: var(--accent-cyan); margin-bottom: 20px; font-weight: 600;">${p.subtitle}</p>
           <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.7; margin-bottom: 28px;">${p.fullDescription}</p>
 
@@ -310,14 +431,14 @@ function initProjectModal() {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px;">
             ${p.metrics.map((m) => `
               <div style="background: var(--bg-surface-elevated); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); text-align: center;">
-                <p style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #fff;">${m.value}</p>
+                <p style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--text-pure);">${m.value}</p>
                 <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); text-transform: uppercase;">${m.label}</p>
               </div>
             `).join('')}
           </div>
 
           <!-- Deliverables -->
-          <h4 style="font-size: 1.2rem; margin-bottom: 14px; color: #fff;">Key Deliverables & Features</h4>
+          <h4 style="font-size: 1.2rem; margin-bottom: 14px; color: var(--text-pure);">Key Deliverables & Features</h4>
           <ul style="list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 32px;">
             ${p.deliverables.map((d) => `
               <li style="display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 0.95rem;">
@@ -327,7 +448,12 @@ function initProjectModal() {
           </ul>
 
           <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-            <a href="https://wa.me/919761203713?text=Hi%20Yuvraj!%20I%20loved%20your%20case%20study%20for%20${encodeURIComponent(p.title)}.%20Let's%20build%20something%20similar!" target="_blank" class="btn-primary">
+            ${p.liveUrl && p.liveUrl.startsWith('http') ? `
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Website
+              </a>
+            ` : ''}
+            <a href="https://wa.me/919761203713?text=Hi%20Yuvraj!%20I%20loved%20your%20case%20study%20for%20${encodeURIComponent(p.title)}.%20Let's%20build%20something%20similar!" target="_blank" rel="noopener noreferrer" class="${p.liveUrl && p.liveUrl.startsWith('http') ? 'btn-secondary' : 'btn-primary'}">
               <i class="fa-brands fa-whatsapp"></i> Discuss Similar Project
             </a>
             <a href="#contact" onclick="document.getElementById('projectModal').classList.remove('active'); document.body.style.overflow='';" class="btn-secondary">
